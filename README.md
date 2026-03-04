@@ -1,22 +1,23 @@
 # AI 聊天助手 (AI Chat Assistant)
 
-基于 Python 和 Flet 框架开发的现代化 AI 聊天助手，支持流式对话渲染和桌面窗口交互。
+基于 Python 和 PyQt6 框架开发的现代化 AI 聊天助手，支持原生桌面窗口交互与流式对话渲染。
 
 ## 🚀 功能特性
 
--   **现代化 GUI**：基于 Flet (Flutter for Python) 构建的桌面窗口程序。
--   **实时流式输出**：支持打字机效果，对话体验流畅。
--   **Markdown 支持**：AI 回复支持丰富的 Markdown 格式排版。
+-   **原生桌面 UI**：基于成熟的 PyQt6 构建，提供极致流畅的 Windows 桌面体验。
+-   **实时流式输出**：通过 `qasync` 桥接异步 IO，实现打字机效果，对话即时且不阻塞界面。
+-   **标准简约设计**：采用圆角矩形气泡、角色标签（You/AI）和极简输入栏，观感清晰。
+-   **智能自动滚动**：对话生成过程中，列表始终锁定在最底部。
+-   **Markdown 兼容**：AI 回复支持基础的 Markdown 格式排版。
 -   **CLI 模式**：保留轻量级的命令行聊天脚本。
--   **一键打包**：提供 Windows 下的 `.exe` 自动打包脚本。
--   **环境隔离**：通过 `.env` 文件安全管理 API 密钥。
+-   **配置管理**：通过 `.env` 文件安全管理 API 密钥。
 
 ## 🛠️ 技术栈
 
--   **UI 框架**: [Flet](https://flet.dev/) (Python & Flutter)
+-   **UI 框架**: [PyQt6](https://www.riverbankcomputing.com/software/pyqt/)
+-   **异步桥接**: [qasync](https://github.com/Coyote-A/qasync) (asyncio for Qt)
 -   **API 调用**: OpenAI Python SDK
 -   **配置管理**: python-dotenv
--   **打包工具**: PyInstaller
 
 ## 📋 环境要求
 
@@ -27,7 +28,7 @@
 
 1.  **安装依赖**:
     ```bash
-    pip install flet openai python-dotenv pyinstaller
+    pip install PyQt6 qasync openai python-dotenv
     ```
 
 2.  **配置环境变量**:
@@ -52,23 +53,12 @@ python gui_main.py
 python chat.py
 ```
 
-## 📦 打包为 EXE
-
-如果您希望将程序打包为独立的 Windows 可执行文件：
-
-1.  运行项目根目录下的 `build.bat`。
-2.  等待脚本执行完毕。
-3.  在生成的 `dist/` 文件夹中找到 `chat_gui.exe`。
-
-> **注意**: 运行打包后的 `.exe` 时，请确保同一目录下存在对应的 `.env` 配置文件。
-
 ## 📂 项目结构
 
 ```text
 .
 ├── chat.py           # 命令行版聊天程序
 ├── gui_main.py       # 桌面窗口版聊天程序 (主程序)
-├── build.bat         # Windows 打包脚本
 ├── .env              # 配置文件 (需手动创建，已加入 gitignore)
 ├── requirements.txt  # 项目依赖清单
 └── openspec/         # 项目设计规范与变更历史记录
